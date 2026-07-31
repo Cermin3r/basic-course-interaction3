@@ -1,0 +1,164 @@
+* {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Schnebel Sans Pro";
+    src: url("/Assets/Fonts/SchnebelSansPro-Regular.woff") format("woff");
+    font-style: normal;
+    font-weight: 400; 
+}
+
+@font-face {
+    font-family: "Schnebel Sans Pro";
+    src: url("Assets/Fonts/SchnebelSansPro-Bold.woff") format("woff");
+    font-style: normal;
+    font-weight: 700;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Schnebel Sans Pro", "Segoe UI", Arial, sans-serif;
+    font-size: 22px;
+    background: transparent;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 300px;
+    background: transparent;
+}
+
+p {
+    padding: 2vw;
+    margin: 0;
+    background-color: white;
+}
+
+.label {
+    display: block;
+    width: 100%;
+    padding: 0.5vw 3vw;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.5);
+}
+
+.accordion.done {
+    overflow: visible;
+}
+
+.accordion-item {
+    background-color: #e7e8e9;
+    color: #101820;
+    padding: 10px 0;
+    box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.5);
+    width: 80%;
+    position: relative;
+    --dur: 0.4s;
+    animation: slideFromUnder var(--dur) ease-out both;
+    transition: translate 0.15s ease, scale 0.15s ease, box-shadow 0.15s ease, z-index 0s 0.15s, background-color 0.15s ease;
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideFromUnder {
+    0% {
+        transform: translateY(-100%); opacity: 0;
+    }
+
+    2% {
+        transform: translateY(-100%); opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0); opacity: 1;
+    }
+}
+
+#draining-accordion {
+    animation-delay: 0s;
+    z-index: 3;
+}
+
+#refilling-accordion {
+    animation-delay: var(--dur);
+    z-index: 2;
+}
+
+#relabeling-accordion {
+    animation-delay: calc(var(--dur) * 2);
+    z-index: 1;
+}
+
+@media (hover: hover) {
+    .accordion-item:hover {
+        translate: 0 -6px;
+        scale: 1.08;
+    }
+
+    .accordion-item:hover .label {
+        color: #fff;
+    }
+
+    #draining-accordion:hover,
+    #refilling-accordion:hover,
+    #relabeling-accordion:hover {
+        box-shadow: 0 0 15px -6px rgba(0, 0, 0, 0.682);
+        background-color: #c8102e;
+        z-index: 10;
+        transition-delay: 0s;
+    }
+}
+
+@media (hover: none) {
+    .accordion-item.tapped {
+        translate: 0 -6px;
+        scale: 1.08;
+    }
+
+    .accordion-item.tapped .label {
+        color: #fff;
+    }
+
+    #draining-accordion.tapped,
+    #refilling-accordion.tapped,
+    #relabeling-accordion.tapped {
+        box-shadow: 0 0 15px -6px rgba(0, 0, 0, 0.682);
+        background-color: #c8102e;
+        z-index: 10;
+        transition-delay: 0s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accordion-item {
+        animation: none;
+    }
+    .accordion-item:hover,
+    .accordion-item.tapped {
+        translate: 0;
+        scale: 1;
+    }
+}

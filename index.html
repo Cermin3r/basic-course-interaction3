@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Draining Refilling Relabeling</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <div class="container">
+            <p>After 30 days, the FOG Tank solution loses its cleaning strength and needs to be replaced. This process includes:</p>
+            <div class="accordion">
+                <div id="draining-accordion" class="accordion-item">
+                    <span id="draining-label" class="label">Draining the old solution</span>
+                </div>
+                <div id="refilling-accordion" class="accordion-item">
+                    <span id="refilling-label" class="label">Refilling the tank with a fresh batch of powder</span>
+                </div>
+                <div id="relabeling-accordion" class="accordion-item">
+                    <span id="relabeling-label" class="label">Relabeling it for another 30 days</span>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.querySelectorAll('.accordion-item').forEach(function (item) {
+                let timer;
+                item.addEventListener('click', function () {
+                    document.querySelectorAll('.accordion-item.tapped').forEach(function (el) {
+                        if (el !== item) el.classList.remove('tapped');
+                    });
+                    item.classList.add('tapped');
+                    clearTimeout(timer);
+                    timer = setTimeout(function () {
+                        item.classList.remove('tapped');
+                    }, 1500);
+                });
+            });
+
+            document.getElementById('relabeling-accordion').addEventListener('animationend', function () {
+                document.querySelector('.accordion').classList.add('done');
+            });
+        </script>
+    </body>
+</html>
